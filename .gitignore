@@ -12,3 +12,19 @@
 # Build folders
 target/
 build/
+
+# IntelliJ
+.idea/
+*.iml
+
+# Maven
+target/
+
+# Smart Tomcat
+.smarttomcat/
+
+# macOS
+.DS_Store
+
+# MySQL Connector JAR (Day27)
+Day27/LoginServlet/src/main/webapp/WEB-INF/lib/
