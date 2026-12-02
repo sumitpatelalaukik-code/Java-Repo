@@ -1,0 +1,99 @@
+MVC Architecture
+
+1. MVC (Model-View-Controller)
+MVC is a software design pattern used to organize an application into three main components: Model, View and Controller.
+
+It separates application logic, user interface and request handling, making the application easier to develop, test and maintain.
+Three Components of MVC
+1. Model
+- Represents application data.
+- Handles data-related operations.
+- Communicates with the database through the DAO layer.
+- Example: Employee.java, Product.java, User.java.
+2. View
+- Represents the user interface (UI).
+- Displays data to the user.
+- Usually created using HTML, CSS, JSP or React.
+- Example: login.jsp, dashboard.jsp.
+3. Controller
+- Handles incoming user requests.
+- Receives data from the browser.
+- Calls the appropriate service methods.
+- Sends the result to the View.
+Example: LoginServlet.java.
+
+
+2. Understand the Application Flow
+In a layered MVC application, the request typically follows this flow:
+Browser (Client)
+
+User sends a request
+
+Controller
+
+Receives and handles the request
+
+Service
+
+Executes business logic
+
+DAO (Data Access Object)
+
+Performs database operations
+
+Database
+
+Stores and retrieves data
+
+Response returns back through DAO → Service → Controller → View → Browser
+
+Responsibilities of Each Layer
+Layer	Responsibility	Example
+Browser	Sends request and displays response	HTML form
+Controller	Handles incoming requests	Servlet
+Service	Contains business logic	EmployeeService
+DAO	Communicates with database	EmployeeDAO
+Database	Stores application data	MySQL
+
+
+3. Real-Life Example: Employee Registration
+Suppose a user registers a new employee.
+1. Browser: User fills the employee registration form and clicks Submit.
+2. Controller: Servlet receives the form data.
+3. Service: Validates employee details and applies business rules.
+4. DAO: Executes the SQL INSERT query using JDBC.
+5. Database: Stores employee information in the Employee table.
+6. Response: Success result travels back to the Controller, which forwards to a success JSP page.
+4. How MVC and Layers Work Together
+MVC and layered architecture are related, but they are not exactly the same.
+MVC Component	Common Implementation
+Model	Java model/entity classes and application data
+View	JSP, HTML, React
+Controller	Servlet or Spring MVC Controller
+Service Layer	Business logic
+DAO Layer	Database access
+
+Important: Service and DAO are additional application layers. They help organize the Model/backend part of an MVC application.
+
+
+5. Example Project Structure
+EmployeeManagement/
+│
+├── controller/
+│   └── EmployeeServlet.java
+│
+├── service/
+│   └── EmployeeService.java
+│
+├── dao/
+│   └── EmployeeDAO.java
+│
+├── model/
+│   └── Employee.java
+│
+├── view/
+│   ├── addEmployee.jsp
+│   └── success.jsp
+│
+└── util/
+    └── DBConnection.java

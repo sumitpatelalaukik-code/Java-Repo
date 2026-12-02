@@ -2721,3 +2721,156 @@ JDBC	Connects Java applications with databases
 Driver	Enables database communication
 Connection	Establishes database connection
 Statement	Executes SQL queries
+
+
+**Day27**
+
+**1. Servlet**
+
+A Servlet is a Java class that runs on a web server and handles client requests and generates responses.
+- Used to develop dynamic web applications.
+- Runs inside a Servlet Container (like Apache Tomcat).
+- Commonly used to handle form submissions and process data.
+- Part of Java web development.
+Example: When a user submits a login form, a Servlet receives the username and password and processes the login request.
+
+
+**2. Servlet Lifecycle**
+
+The Servlet lifecycle describes the stages from creating a Servlet to destroying it
+There are three main lifecycle methods:
+1. init()
+   - Called only once when the Servlet is initialized.
+   - Used for initialization tasks.
+2. service()
+   - Called whenever a request comes to the Servlet.
+   - Processes requests and dispatches them to methods like doGet() or doPost() in HttpServlet.
+3. destroy()
+   - Called once before the Servlet is removed.
+   - Used to release resources.
+Lifecycle order: init() → service() → destroy()
+
+
+**3. Request**
+
+A Request is a message sent by the client (browser) to the server.
+In Servlets, HttpServletRequest is used to access client request data.
+
+Common methods:
+Method	Purpose
+getParameter()	Gets form parameter values
+getMethod()	Gets HTTP method (GET/POST)
+getRequestURI()	Gets requested URI
+getHeader()	Gets request header
+getSession()	Gets or creates a session
+Example:
+String name = request.getParameter("name");
+
+This retrieves the value of the form field named name.
+
+
+**4. Response**
+
+A Response is the message sent by the server back to the client.
+In Servlets, HttpServletResponse is used to create and send responses.
+
+Common methods:
+Method	Purpose
+getWriter()	Sends text/HTML response
+setContentType()	Sets response content type
+sendRedirect()	Redirects to another URL
+setStatus()	Sets HTTP status code
+
+Example:
+response.setContentType("text/html");
+
+PrintWriter out = response.getWriter();
+out.println("<h1>Hello User!</h1>");
+
+
+**5. doGet()**
+
+doGet() handles HTTP GET requests.
+- Used to retrieve or display data.
+- Data is commonly passed through the URL query string.
+- Parameters may appear in browser history and server logs.
+- Suitable for fetching information.
+Example:
+protected void doGet(
+    HttpServletRequest request,
+    HttpServletResponse response
+) throws IOException {
+
+    PrintWriter out = response.getWriter();
+    out.println("Welcome User");
+}
+
+Example URL:
+http://localhost:8080/MyApp/hello?name=Sumit
+
+
+**6. doPost()**
+
+doPost() handles HTTP POST requests.
+- Used to submit data to the server.
+- Data is commonly sent in the request body.
+- Suitable for login forms, registration and inserting records.
+- POST does not automatically make data secure; use HTTPS to protect it.
+Example:
+protected void doPost(
+    HttpServletRequest request,
+    HttpServletResponse response
+) throws IOException {
+
+    String username = request.getParameter("username");
+
+    PrintWriter out = response.getWriter();
+    out.println("Welcome " + username);
+}
+
+Difference between doGet() and doPost()
+doGet()	doPost()
+Handles GET requests	Handles POST requests
+Data commonly goes in URL	Data commonly goes in body
+Mainly used to retrieve data	Commonly used to submit data
+Can be bookmarked with query parameters	Request body is not part of a normal bookmark
+Should not be used for sensitive data	HTTPS is still required for sensitive data
+
+
+**7. Session**
+
+A Session is a way to maintain user-specific information across multiple HTTP requests.
+HTTP is stateless, meaning the server does not automatically remember previous requests. Sessions help maintain user information.
+
+Example: After logging in, a website remembers the user while they navigate between pages.
+
+In Servlets, HttpSession is used to manage sessions.
+
+Common methods:
+Method	Purpose
+getSession()	Gets or creates a session
+setAttribute()	Stores data in session
+getAttribute()	Retrieves stored data
+removeAttribute()	Removes specific data
+invalidate()	Destroys the session
+getId()	Returns session ID
+getMaxInactiveInterval()	Gets inactivity timeout
+
+Example:
+// Create or get session
+HttpSession session = request.getSession();
+
+// Store data
+session.setAttribute("username", "Sumit");
+
+// Retrieve data
+String name = (String) session.getAttribute("username");
+
+// End session (e.g. during logout)
+session.invalidate();
+
+Session Management Techniques
+1. Cookies – Store small pieces of data in the browser.
+2. URL Rewriting – Add session information to the URL.
+3. Hidden Form Fields – Pass data through hidden HTML inputs.
+4. HttpSession – Store user-specific information on the server.
