@@ -1,0 +1,157 @@
+**Git and Github**
+
+**1. Git**
+Git is a distributed version control system used to track changes in source code and manage project versions.
+- Helps developers track code changes.
+- Allows multiple developers to work together.
+- Maintains project history.
+- Helps restore previous versions of code.
+- Works locally without requiring an internet connection.
+Example: Tracking daily changes in your Java projects.
+
+
+**2. Repository**
+A Repository (Repo) is a storage location where project files and their version history are maintained.
+
+Two main types:
+1. Local Repository: Repository stored on your computer.
+2. Remote Repository: Repository hosted on platforms like GitHub.
+Common commands:
+git init
+git clone <repository-url>
+git status
+
+
+**3. Commit**
+A Commit is a snapshot of changes saved in the Git repository.
+- Records changes in project files.
+- Each commit has a unique ID (hash).
+- Includes a commit message.
+- Helps track project history.
+Example:
+git add .
+git commit -m "Added Employee Management System"
+
+
+**4. Branch**
+A Branch is an independent line of development in a Git repository.
+- Allows developers to work on different features.
+- Does not directly affect the main branch.
+- Changes can be merged later.
+Common commands:
+git branch
+git branch feature-login
+git switch feature-login
+git switch main
+
+Example: You can create a feature-login branch to develop login functionality without changing the main project code.
+
+
+**5. Merge**
+Merge combines changes from one branch into another branch.
+Example: Merging the feature-login branch into main.
+git switch main
+git merge feature-login
+
+Merge Conflict: Occurs when Git cannot automatically combine changes, such as when two branches modify the same part of a file differently.
+
+
+**6. Pull**
+Git Pull downloads changes from a remote repository and integrates them into your current local branch.
+git pull origin main
+
+- Fetches the latest remote changes.
+- Integrates them into the current branch.
+- Helps keep your local project updated.
+Example: Downloading the latest README or Java files from GitHub to your Mac.
+
+
+**7. Push**
+Git Push uploads local commits to a remote repository.
+git push origin main
+
+- Sends local commits to GitHub.
+- Updates the remote repository.
+- Allows other developers to access your changes.
+Example: Uploading your completed Java Day25 project to GitHub.
+
+
+**8. Pull Request (PR)**
+A Pull Request is a request to merge changes from one branch into another branch on a platform like GitHub.
+- Used for code review.
+- Allows team members to discuss changes.
+- Helps identify bugs before merging.
+- Commonly used in collaborative projects.
+Example:
+1. Create a feature-login branch.
+2. Write login functionality.
+3. Push the branch to GitHub.
+4. Create a Pull Request to merge it into main.
+5. Review and merge the changes.
+
+Remember: Git Merge combines branches locally; a Pull Request is a collaboration and review process, usually on GitHub.
+
+
+**9. .gitignore**
+.gitignore is a configuration file that tells Git which untracked files and directories should be ignored.
+
+It helps prevent unnecessary files from being added to the repository.
+Common files to ignore:
+- .DS_Store – macOS system files.
+- *.class – Compiled Java files.
+- .idea/ – IntelliJ project settings (when not intentionally shared).
+- target/ – Maven build output.
+- .env – Environment variables and secrets.
+- node_modules/ – Node.js dependencies.
+Example: .gitignore
+# Java compiled files
+*.class
+
+# macOS files
+.DS_Store
+
+# IntelliJ
+.idea/
+
+# Maven
+target/
+
+# Environment files
+.env
+
+# Node.js
+node_modules/
+
+
+**Git Workflow – Important**
+Working Directory
+
+Create or modify files
+
+Staging Area
+
+git add .
+
+Local Repository
+
+git commit -m "message"
+
+Remote Repository (GitHub)
+
+git push origin main
+
+
+**Most Important Git Commands**
+Command	Purpose
+git init	Initialize repository
+git clone	Copy remote repository
+git status	Check file status
+git add .	Stage changes
+git commit -m "msg"	Save changes
+git log	View commit history
+git branch	List branches
+git switch	Switch branches
+git merge	Merge branches
+git pull	Fetch and integrate remote changes
+git push	Upload local commits
+git fetch	Download remote updates without integrating
