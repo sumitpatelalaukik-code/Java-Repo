@@ -2874,3 +2874,161 @@ Session Management Techniques
 2. URL Rewriting – Add session information to the URL.
 3. Hidden Form Fields – Pass data through hidden HTML inputs.
 4. HttpSession – Store user-specific information on the server.
+
+
+**Day31**
+
+**1. Why Spring?**
+
+Spring is a popular Java framework used to develop enterprise-level applications. It makes Java application development easier by providing features such as Dependency Injection, IoC, security, database connectivity, and transaction management.
+
+Why do we use Spring?
+- Reduces boilerplate code.
+- Makes applications loosely coupled.
+- Provides easy dependency management.
+- Simplifies database operations.
+- Supports security and transaction management.
+- Makes applications easier to test and maintain.
+Example: Without Spring, we manually create objects using new. Spring can create and manage objects for us.
+
+
+**2. Spring Ecosystem**
+
+The Spring Ecosystem is a collection of frameworks and projects that provide different features for Java application development.
+
+Important components:
+Component	Purpose
+Spring Core	Provides IoC and DI
+Spring MVC	Develops web applications
+Spring Boot	Simplifies Spring application setup
+Spring Data	Simplifies database operations
+Spring Security	Provides authentication and authorization
+Spring AOP	Handles cross-cutting concerns
+Spring Cloud	Supports microservices and cloud applications
+Spring JDBC	Simplifies JDBC operations
+
+Example: In an e-commerce application:
+- Spring Boot – application setup
+- Spring MVC – handles HTTP requests
+- Spring Data JPA – database operations
+- Spring Security – login and authorization
+
+
+**3. IoC (Inversion of Control)**
+
+IoC is a design principle in which the control of creating and managing objects is transferred from the developer to the Spring container.
+
+Normally, developers create objects manually using new. With IoC, Spring creates and manages these objects.
+
+Without IoC:
+Student student = new Student();
+
+With Spring IoC:
+@Component
+class Student {
+}
+
+Spring detects the @Component class and manages its object when component scanning is configured.
+
+Advantages:
+- Reduces object creation code.
+- Provides loose coupling.
+- Makes applications easier to maintain and test.
+
+
+**4. DI (Dependency Injection)**
+
+DI is a technique in which Spring provides the required object (dependency) to another class instead of that class creating the object itself.
+
+Example:
+@Component
+class Engine {
+    void start() {
+        System.out.println("Engine started");
+    }
+}
+
+@Component
+class Car {
+
+    private final Engine engine;
+
+    @Autowired
+    Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    void drive() {
+        engine.start();
+        System.out.println("Car is running");
+    }
+}
+
+Here:
+- Engine is a dependency of Car.
+- Spring creates the Engine object.
+- Spring injects it into the Car constructor.
+Types of Dependency Injection:
+1. Constructor Injection – dependency is provided through a constructor.
+2. Setter Injection – dependency is provided through a setter method.
+3. Field Injection – dependency is injected directly into a field.
+Recommended
+ Constructor injection is generally preferred because it supports final fields and makes required dependencies clear.
+
+
+**5. Bean**
+
+A Bean is an object that is created, configured, and managed by the Spring IoC container.
+
+Spring manages the bean's lifecycle, dependencies, and scope.
+
+Example:
+@Component
+class Employee {
+    void display() {
+        System.out.println("Employee Bean");
+    }
+}
+
+Spring automatically detects and creates the Employee bean through component scanning.
+
+We can also create beans using @Bean:
+@Configuration
+class AppConfig {
+
+    @Bean
+    public Employee employee() {
+        return new Employee();
+    }
+}
+
+Common bean annotations:
+Annotation	Purpose
+@Component	General-purpose bean
+@Service	Service-layer bean
+@Repository	DAO / repository-layer bean
+@Controller	MVC controller bean
+@Bean	Explicitly declares a bean in a configuration class
+
+**6. ApplicationContext**
+
+ApplicationContext is the central Spring IoC container that creates, configures, and manages Spring Beans.
+
+It is responsible for:
+- Creating and managing beans.
+- Injecting dependencies.
+- Managing bean lifecycle.
+- Loading application configuration.
+- Providing access to beans.
+Example:
+ApplicationContext context =
+    new AnnotationConfigApplicationContext(AppConfig.class);
+
+Employee employee = context.getBean(Employee.class);
+
+employee.display();
+
+Here:
+- ApplicationContext creates and manages the beans.
+- getBean() retrieves the required bean.
+- Employee object is managed by Spring.
