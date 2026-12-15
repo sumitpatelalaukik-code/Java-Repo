@@ -3010,6 +3010,7 @@ Annotation	Purpose
 @Controller	MVC controller bean
 @Bean	Explicitly declares a bean in a configuration class
 
+
 **6. ApplicationContext**
 
 ApplicationContext is the central Spring IoC container that creates, configures, and manages Spring Beans.
@@ -3032,3 +3033,558 @@ Here:
 - ApplicationContext creates and manages the beans.
 - getBean() retrieves the required bean.
 - Employee object is managed by Spring.
+
+
+**Day32**
+
+**1. Constructor Injection**
+
+Constructor Injection is a type of Dependency Injection in which Spring provides the required dependency through a class constructor.
+
+It is generally the recommended way to inject mandatory dependencies.
+
+Example:
+@Component
+class Engine {
+    void start() {
+        System.out.println("Engine Started");
+    }
+}
+
+@Component
+class Car {
+
+    private final Engine engine;
+
+    public Car(Engine engine) {
+        this.engine = engine;
+    }
+
+    void drive() {
+        engine.start();
+        System.out.println("Car is Running");
+    }
+}
+
+How it works:
+1. Spring creates the Engine bean.
+2. Spring creates the Car bean.
+3. Spring injects the Engine object through the constructor.
+4. The Car class uses the injected object.
+Advantages:
+- Dependencies are mandatory and clearly defined.
+- Supports final variables.
+- Makes unit testing easier.
+- Prevents objects from being created without required dependencies.
+
+
+**2. Setter Injection**
+
+Setter Injection is a type of Dependency Injection in which Spring provides dependencies through setter methods.
+
+It is useful when a dependency is optional or can be changed after object creation.
+
+Example:
+@Component
+class Engine {
+    void start() {
+        System.out.println("Engine Started");
+    }
+}
+
+@Component
+class Car {
+
+    private Engine engine;
+
+    @Autowired
+    public void setEngine(Engine engine) {
+        this.engine = engine;
+    }
+
+    void drive() {
+        engine.start();
+    }
+}
+
+How it works:
+1. Spring creates the Car bean.
+2. Spring creates the Engine bean.
+3. Spring calls setEngine() and injects the dependency.
+Advantages:
+- Supports optional dependencies.
+- Allows dependencies to be changed later.
+- Provides flexibility.
+
+
+**3. Field Injection**
+
+Field Injection is a type of Dependency Injection in which Spring injects dependencies directly into class variables using @Autowired.
+
+Example:
+@Component
+class Engine {
+    void start() {
+        System.out.println("Engine Started");
+    }
+}
+
+@Component
+class Car {
+
+    @Autowired
+    private Engine engine;
+
+    void drive() {
+        engine.start();
+    }
+}
+
+How it works:
+1. Spring creates the Car bean.
+2. Spring creates the Engine bean.
+3. Spring injects the Engine object directly into the field.
+Advantages:
+- Requires less code.
+- Easy to write.
+Disadvantages:
+- Difficult to unit test without Spring.
+- Cannot use final fields for normal field injection.
+- Dependencies are less visible.
+Difference Between Injection Types
+Feature	Constructor	Setter	Field
+Injection through	Constructor	Setter method	Class field
+Dependency	Usually mandatory	Usually optional	Can be mandatory or optional
+Uses @Autowired	Not required for a single constructor	Required (or another injection mechanism)	Required
+Supports final field	Yes	No	No
+Testing	Easy	Easy	More difficult
+Recommendation	Preferred	For optional dependencies	Generally avoided
+
+
+**4. @Component**
+
+@Component is an annotation used to mark a Java class as a Spring-managed bean.
+
+Spring detects the class during component scanning and creates its object.
+
+Example:
+@Component
+public class Student {
+
+    public void display() {
+        System.out.println("Student Details");
+    }
+}
+
+Uses:
+- Creates Spring-managed objects.
+- Reduces manual object creation.
+- Supports Dependency Injection.
+
+
+**5. @Service**
+
+@Service is a specialized form of @Component used to identify classes that contain business logic.
+
+Example:
+@Service
+public class StudentService {
+
+    public void registerStudent() {
+        System.out.println("Student Registered");
+    }
+}
+
+Uses:
+- Represents the service layer.
+- Contains business logic.
+- Separates business logic from controllers and database operations.
+
+
+**6. @Repository**
+
+@Repository is a specialized form of @Component used to identify classes responsible for database operations.
+
+Example:
+@Repository
+public class StudentRepository {
+
+    public void saveStudent() {
+        System.out.println("Student Saved in Database");
+    }
+}
+
+Uses:
+- Represents the DAO / repository layer.
+- Handles database operations.
+- Supports translation of certain database exceptions into Spring's DataAccessException hierarchy.
+Difference Between @Component, @Service and @Repository
+Annotation	Purpose	Layer
+@Component	General-purpose bean	Any layer
+@Service	Business logic	Service layer
+@Repository	Database operations	Repository / DAO layer
+
+All three annotations allow Spring to detect and manage the class as a bean through component scanning.
+
+
+**7. @Autowired**
+
+@Autowired is an annotation used to automatically inject a dependency into a Spring-managed bean.
+
+Spring finds a suitable bean and provides it to the required class.
+
+Example:
+@Component
+class Engine {
+}
+
+@Component
+class Car {
+
+    private final Engine engine;
+
+    @Autowired
+    public Car(Engine engine) {
+        this.engine = engine;
+    }
+}
+
+How it works:
+1. Spring scans and detects the Engine class.
+2. Spring creates its bean.
+3. Spring detects the dependency in the Car constructor.
+4. Spring injects the matching Engine bean.
+Important points:
+- If a class has only one constructor, @Autowired is optional.
+- If multiple beans match the same dependency type, Spring may need @Qualifier or @Primary to decide which one to inject.
+- It can be used with constructors, setter methods, and fields.
+
+How these annotations work together in a real project
+Consider a Student Management System:
+Controller Layer
+
+@Controller / @RestController
+
+Receives HTTP requests
+
+
+Service Layer
+
+@Service
+
+Contains business logic
+
+
+Repository Layer
+
+@Repository
+
+Handles database operations
+
+
+Database
+
+MySQL
+
+
+Example of constructor injection between layers:
+@Repository
+class StudentRepository {
+    public void save() {
+        System.out.println("Saved in database");
+    }
+}
+
+@Service
+class StudentService {
+
+    private final StudentRepository repository;
+
+    public StudentService(StudentRepository repository) {
+        this.repository = repository;
+    }
+
+    public void register() {
+        repository.save();
+    }
+}
+
+Here, Spring automatically injects StudentRepository into StudentService.
+
+
+**Day34**
+
+**1. REST Architecture**
+
+REST (Representational State Transfer) is an architectural style used to develop web services that allow different applications to communicate over HTTP.
+
+REST APIs commonly exchange data in JSON format.
+
+Example:
+
+Consider an Employee Management System.
+
+A frontend application (React) communicates with a Spring Boot backend.
+- React sends an HTTP request.
+- Spring Boot processes the request.
+- Backend communicates with the database.
+- Spring Boot returns a response, usually in JSON format.
+- React displays the received data.
+Example JSON response:
+{
+    "id": 101,
+    "name": "Sumit",
+    "department": "IT",
+    "salary": 30000
+}
+
+
+**2. REST Principles**
+
+REST follows several architectural principles:
+
+1. Client-Server Architecture
+
+Client and server work independently.
+
+Example: React is the client, and Spring Boot is the server.
+
+2. Statelessness
+
+Each request must contain the information needed to process it. The server does not maintain client session state between requests as part of REST's stateless model.
+
+3. Cacheability
+
+Responses should indicate whether they can be cached to improve performance.
+
+4. Uniform Interface
+
+Resources are accessed using a consistent interface, usually through URLs and HTTP methods.
+
+5. Layered System
+
+The client does not need to know whether it is communicating directly with the server or through intermediate layers.
+
+6. Code on Demand (Optional)
+
+The server can optionally send executable code to the client, such as JavaScript.
+3. @RestController
+@RestController is a Spring annotation used to create REST API controllers.
+
+It combines two annotations:
+- @Controller
+- @ResponseBody
+It handles HTTP requests and returns response data directly, usually as JSON or XML, instead of returning a view name.
+
+Example:
+@RestController
+public class EmployeeController {
+
+    @GetMapping("/employee")
+    public String getEmployee() {
+        return "Employee Details";
+    }
+}
+
+Output:
+Employee Details
+
+
+**4. @GetMapping**
+
+@GetMapping is used to handle HTTP GET requests.
+
+It is generally used to retrieve data from the server.
+
+Example:
+@RestController
+public class EmployeeController {
+
+    @GetMapping("/employees")
+    public String getEmployees() {
+        return "List of Employees";
+    }
+}
+
+URL:
+GET http://localhost:8080/employees
+
+Use: Fetch all employees.
+
+
+**5. @PostMapping**
+
+@PostMapping is used to handle HTTP POST requests.
+
+It is generally used to create a new resource on the server.
+
+Example:
+@PostMapping("/employees")
+public String addEmployee() {
+    return "Employee Added Successfully";
+}
+
+URL:
+POST http://localhost:8080/employees
+
+Use: Add a new employee.
+
+
+**6. @PutMapping**
+
+@PutMapping is used to handle HTTP PUT requests.
+
+It is generally used to update an existing resource, usually by replacing its representation.
+
+Example:
+@PutMapping("/employees/{id}")
+public String updateEmployee(@PathVariable int id) {
+    return "Employee Updated: " + id;
+}
+
+URL:
+PUT http://localhost:8080/employees/101
+
+Use: Update employee details.
+
+
+**7. @DeleteMapping**
+
+@DeleteMapping is used to handle HTTP DELETE requests.
+
+It is used to delete an existing resource.
+
+Example:
+@DeleteMapping("/employees/{id}")
+public String deleteEmployee(@PathVariable int id) {
+    return "Employee Deleted: " + id;
+}
+
+URL:
+DELETE http://localhost:8080/employees/101
+
+Use: Delete an employee by ID.
+HTTP Methods Quick Comparison
+Annotation	HTTP Method	Purpose
+@GetMapping	GET	Retrieve data
+@PostMapping	POST	Create data
+@PutMapping	PUT	Update/replace data
+@DeleteMapping	DELETE	Delete data
+
+
+**8. Path Variables**
+
+@PathVariable is used to extract values directly from the URL path.
+
+It is commonly used to identify a specific resource.
+
+Example:
+@GetMapping("/employees/{id}")
+public String getEmployee(@PathVariable int id) {
+    return "Employee ID: " + id;
+}
+
+URL:
+GET http://localhost:8080/employees/101
+
+
+Output:
+Employee ID: 101
+
+Here, 101 is extracted from the URL and stored in the id variable.
+
+Multiple path variables:
+@GetMapping("/employees/{id}/department/{dept}")
+public String getEmployee(
+        @PathVariable int id,
+        @PathVariable String dept) {
+
+    return id + " - " + dept;
+}
+
+
+**9. Request Parameters**
+
+@RequestParam is used to extract values from query parameters in a URL.
+
+It is commonly used for searching, filtering, sorting, and pagination.
+
+Example:
+@GetMapping("/employees")
+public String searchEmployee(
+        @RequestParam String name) {
+
+    return "Searching Employee: " + name;
+}
+
+URL:
+GET http://localhost:8080/employees?name=Sumit
+
+Output:
+Searching Employee: Sumit
+
+Multiple request parameters:
+@GetMapping("/employees/search")
+public String search(
+        @RequestParam String name,
+        @RequestParam int age) {
+
+    return name + " - " + age;
+}
+
+URL:
+/employees/search?name=Sumit&age=22
+
+Optional request parameter:
+@GetMapping("/employees")
+public String getEmployees(
+        @RequestParam(required = false) String department) {
+
+    return department == null
+            ? "All Employees"
+            : "Department: " + department;
+}
+
+
+**10. Request Body**
+
+@RequestBody is used to receive data sent by the client in the HTTP request body.
+
+It is commonly used with POST and PUT requests.
+
+Spring automatically converts JSON data into a Java object using an HTTP message converter.
+
+Example:
+
+Employee class:
+public class Employee {
+
+    private int id;
+    private String name;
+    private String department;
+
+    // Getters and setters
+}
+
+Controller:
+@PostMapping("/employees")
+public String addEmployee(@RequestBody Employee employee) {
+
+    return "Employee Added: " + employee.getName();
+}
+
+JSON request body:
+{
+    "id": 101,
+    "name": "Sumit",
+    "department": "IT"
+}
+
+Output:
+Employee Added: Sumit
+
+Here:
+1. Client sends JSON data.
+2. Spring receives the request body.
+3. Spring converts JSON into an Employee object.
+4. Controller accesses the object using its getter methods.
