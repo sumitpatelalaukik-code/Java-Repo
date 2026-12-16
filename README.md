@@ -3588,3 +3588,128 @@ Here:
 2. Spring receives the request body.
 3. Spring converts JSON into an Employee object.
 4. Controller accesses the object using its getter methods.
+
+
+**Day35**
+
+**1.ORM (Object Relational Mapping)**
+
+ORM is a technique that connects Java objects with database tables.
+
+Without ORM, we write SQL queries manually using JDBC.
+
+With ORM, we work with Java classes and objects, and the ORM framework handles database operations.
+
+Example:
+
+Java class:
+public class Employee {
+    private int id;
+    private String name;
+    private double salary;
+}
+
+Corresponding database table:
+id	name	salary
+1	Sumit	35000
+2	Rahul	30000
+Why use ORM?
+- Reduces manual SQL queries.
+- Maps Java objects to database tables.
+- Simplifies CRUD operations.
+- Makes database operations easier to maintain.
+
+
+**2. JPA (Java Persistence API)**
+
+JPA is a Java specification that defines how Java objects should be stored and managed in relational databases.
+
+It provides annotations such as:
+- @Entity
+- @Id
+- @GeneratedValue
+- @OneToMany
+- @ManyToOne
+Important: JPA is a specification, not an implementation.
+
+
+**3. Hibernate**
+
+Hibernate is an ORM framework and one of the most popular implementations of JPA.
+
+It performs operations such as:
+- Creating SQL queries.
+- Saving Java objects into database tables.
+- Retrieving records.
+- Updating and deleting records.
+- Managing entity relationships.
+Relationship:
+Spring Boot Application
+
+Spring Data JPA
+
+Repository abstraction
+
+JPA Specification
+
+Hibernate
+
+JPA implementation
+
+MySQL Database
+
+
+**4. Entity**
+
+An Entity is a Java class mapped to a database table.
+
+We use @Entity to mark a class as an entity.
+@Entity
+public class Employee {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private String name;
+}
+
+Hibernate maps this class to an employee table.
+
+
+**5. Repository**
+
+A Repository is responsible for interacting with the database.
+Instead of writing SQL queries for every CRUD operation, we use repository methods.
+
+
+**6. JpaRepository**
+
+JpaRepository is an interface provided by Spring Data JPA.
+
+It provides ready-made database operations.
+Method	Purpose
+save()	Insert or update
+findAll()	Get all records
+findById()	Find record by ID
+deleteById()	Delete by ID
+existsById()	Check record existence
+count()	Count records
+Example:
+public interface EmployeeRepository
+        extends JpaRepository<Employee, Long> {
+}
+
+Here:
+- Employee = Entity class.
+- Long = Data type of the primary key.
+No need to implement CRUD methods manually.
+
+
+**7. Entity Relationships**
+
+JPA supports four main relationships:
+Relationship	Meaning
+One-to-One	One record relates to one record
+One-to-Many	One record relates to multiple records
+Many-to-One	Multiple records relate to one record
+Many-to-Many	Multiple records relate to multiple records
