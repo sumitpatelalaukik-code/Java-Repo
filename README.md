@@ -3713,3 +3713,156 @@ One-to-One	One record relates to one record
 One-to-Many	One record relates to multiple records
 Many-to-One	Multiple records relate to one record
 Many-to-Many	Multiple records relate to multiple records
+
+
+**Day37**
+
+**1. Bean Validation**
+
+Bean Validation is a mechanism used to validate Java object fields before processing or saving data.
+
+For example, when adding an employee:
+- Name should not be empty.
+- Email should have a valid format.
+- Salary should be greater than zero.
+- Name should have an appropriate length.
+Without validation, invalid data may enter the database.
+
+Spring Boot supports Bean Validation through Jakarta Validation.
+
+Why use Bean Validation?
+- Prevents invalid data.
+- Reduces manual validation code.
+- Improves API reliability.
+- Provides meaningful error messages.
+
+
+**2. @NotNull**
+
+@NotNull ensures that a field is not null.
+
+Example:
+@NotNull(message = "Employee ID cannot be null")
+private Long id;
+
+Valid:
+{
+    "id": 1
+}
+
+Invalid:
+{
+    "id": null
+}
+
+Important: @NotNull does not prevent empty strings ("") or blank spaces (" ").
+
+
+**3. @NotBlank**
+
+@NotBlank ensures that a String is not null, empty, or containing only whitespace.
+
+Example:
+@NotBlank(message = "Name is required")
+private String name;
+
+Invalid values:
+{"name": null}
+
+{"name": ""}
+
+{"name": "   "}
+
+It is generally useful for employee names, department names, and other mandatory text fields.
+
+
+**4. @Email**
+
+@Email validates whether a String follows a valid email format.
+
+Example:
+@Email(message = "Please provide a valid email")
+private String email;
+
+Valid:
+sumit@gmail.com
+
+Invalid:
+sumitgmail.com
+
+Note: @Email does not make the field mandatory. Combine it with @NotBlank if an email is required.
+
+
+**5. @Size**
+
+@Size checks the minimum and maximum length of a String, Collection, or array.
+
+Example:
+@Size(min = 3, max = 30,
+      message = "Name must be between 3 and 30 characters")
+private String name;
+
+Valid:
+- Sumit
+- Rahul
+Invalid:
+- AB
+- A name longer than 30 characters.
+Quick annotation comparison
+Annotation	Purpose
+@NotNull	Value cannot be null
+@NotBlank	String cannot be null, empty, or whitespace
+@NotEmpty	String/collection cannot be null or empty
+@Email	Validates email format
+@Size	Checks minimum and maximum length
+@Min	Checks minimum numeric value
+@Max	Checks maximum numeric value
+@Positive	Number must be greater than zero
+
+
+**6. Global Exception Handling**
+
+Exception handling is a mechanism for handling errors during application execution.
+
+For example:
+- Employee not found.
+- Invalid employee data.
+- Department not found.
+- Database errors.
+Without proper exception handling, Spring Boot may return inconsistent error responses.
+
+Global exception handling allows us to manage exceptions from multiple controllers in one place.
+
+
+**7. @ControllerAdvice**
+
+@ControllerAdvice is an annotation used to handle exceptions globally across multiple controllers.
+
+Example:
+@ControllerAdvice
+public class GlobalExceptionHandler {
+}
+
+We use @ExceptionHandler inside it to handle specific exceptions.
+
+Example:
+@ExceptionHandler(Exception.class)
+public ResponseEntity<String> handleException(Exception ex) {
+    return ResponseEntity.internalServerError()
+            .body(ex.getMessage());
+}
+
+Why use @ControllerAdvice?
+- Centralizes exception handling.
+- Avoids duplicate try-catch blocks.
+- Produces consistent API responses.
+- Makes controllers cleaner.
+
+
+**8. @RestControllerAdvice**
+
+@RestControllerAdvice is a specialized version of @ControllerAdvice that combines @ControllerAdvice and @ResponseBody.
+
+It is particularly useful for REST APIs because it automatically converts returned objects into JSON.
+
+We will use @RestControllerAdvice in our practical project.
